@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found - Admin Verification Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <span>🎓 Campus Lost & Found</span>
+                <span class="badge-logo" style="background:#e11d48;">ADMIN</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="browse.html">Browse Items</a></li>
+                <li><a href="claims.html">My Claims</a></li>
+                <li><a href="admin.html" class="active admin-btn">Admin Portal</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Administrator Verification Portal</h1>
+                <p>Verify proof of ownership, review pending claims, update item statuses, and manage campus listings.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <span style="font-size: 0.85rem; color: #475569;">Logged in as:</span>
+                <span class="badge badge-found" style="font-size: 0.85rem;">Prof. Ramesh Kulkarni (Admin ID 1)</span>
+            </div>
+        </div>
+
+        <div id="admin-alert" class="alert"></div>
+
+        <!-- Section 1: Pending Claims Requiring Verification -->
+        <div class="content-card">
+            <div class="content-card-header">
+                <h2>Pending Ownership Claims (Needs Decision)</h2>
+                <span class="badge badge-pending" id="pending-badge">0 Pending</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Approving a claim automatically updates the item's status to <strong>CLAIMED</strong> and resolves competing pending claims.
+            </p>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Date</th>
+                            <th>Item Title & Category</th>
+                            <th>Claimant Details</th>
+                            <th>Claim Description (Proof)</th>
+                            <th>Current Item Status</th>
+                            <th>Action Decision</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-claims-body">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 2rem;">Loading pending claims...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 2: Manage All Reported Items -->
+        <div class="content-card">
+            <div class="content-card-header">
+                <h2>Manage Campus Items</h2>
+                <div class="action-buttons">
+                    <select id="admin-item-status-filter" class="form-control" style="width: auto; padding: 0.4rem 0.75rem;">
+                        <option value="ALL">All Statuses</option>
+                        <option value="OPEN">OPEN</option>
+                        <option value="CLAIMED">CLAIMED</option>
+                        <option value="RETURNED">RETURNED</option>
+                        <option value="CLOSED">CLOSED</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Item ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Current Status</th>
+                            <th>Change Status</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-items-body">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 2rem;">Loading items...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Smart Campus Lost & Found Management System &bull; University Belongings Portal</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
+

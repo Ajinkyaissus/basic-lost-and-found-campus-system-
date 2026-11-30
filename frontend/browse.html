@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found - Browse Items</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <span>🎓 Campus Lost & Found</span>
+                <span class="badge-logo">PORTAL</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="browse.html" class="active">Browse Items</a></li>
+                <li><a href="claims.html">My Claims</a></li>
+                <li><a href="admin.html" class="admin-btn">Admin Portal</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Browse Campus Belongings</h1>
+                <p>Filter by category, search by keywords, and locate lost or found articles across campus.</p>
+            </div>
+            <a href="report.html" class="btn btn-primary">+ Report New Item</a>
+        </div>
+
+        <div id="browse-alert" class="alert"></div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="form-group" style="grid-column: span 2;">
+                <label for="filter-search">Search Keyword (Title / Description)</label>
+                <input type="text" id="filter-search" class="form-control" placeholder="Search keywords like 'AirPods', 'Wallet', 'Key'...">
+            </div>
+
+            <div class="form-group">
+                <label for="filter-type">Type</label>
+                <select id="filter-type" class="form-control">
+                    <option value="ALL">All Types (Lost & Found)</option>
+                    <option value="LOST">Only LOST</option>
+                    <option value="FOUND">Only FOUND</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filter-category">Category</label>
+                <select id="filter-category" class="form-control">
+                    <option value="ALL">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Cards & IDs">Cards & IDs</option>
+                    <option value="Bags & Wallets">Bags & Wallets</option>
+                    <option value="Books & Stationery">Books & Stationery</option>
+                    <option value="Personal Accessories">Personal Accessories</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filter-status">Status</label>
+                <select id="filter-status" class="form-control">
+                    <option value="ALL">All Statuses</option>
+                    <option value="OPEN" selected>OPEN (Active)</option>
+                    <option value="CLAIMED">CLAIMED</option>
+                    <option value="RETURNED">RETURNED</option>
+                    <option value="CLOSED">CLOSED</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filter-location">Location</label>
+                <select id="filter-location" class="form-control">
+                    <option value="ALL">All Locations</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <button id="btn-apply-filter" class="btn btn-primary" style="width: 100%;">Filter Results</button>
+            </div>
+            <div class="form-group">
+                <button id="btn-reset-filter" class="btn btn-secondary" style="width: 100%;">Reset</button>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="content-card">
+            <div class="content-card-header">
+                <h2>Search Results (<span id="result-count">0</span> records)</h2>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Real-time results</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Item Details</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Report Date</th>
+                            <th>Reported By</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-table-body">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 2rem;">Loading items...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Claim Submission Modal -->
+    <div id="claim-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Submit Ownership Claim</h2>
+                <button type="button" class="close-btn" onclick="closeClaimModal()">&times;</button>
+            </div>
+            <form id="claim-form">
+                <input type="hidden" id="claim-item-id">
+                
+                <div style="margin-bottom: 1rem; background: #f8fafc; padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border-color);">
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Claiming item:</p>
+                    <h3 id="modal-item-title" style="font-size: 1.05rem; color: var(--primary);">Item Name</h3>
+                    <p id="modal-item-loc" style="font-size: 0.82rem; color: #475569;">Location</p>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="claim-student-id">Select Your Student Profile *</label>
+                    <select id="claim-student-id" class="form-control" required>
+                        <option value="">Loading students...</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label for="claim-description">Proof / Identification Details *</label>
+                    <textarea id="claim-description" class="form-control" rows="4" placeholder="Describe confidential details that prove this belongs to you (e.g., wallpaper on phone, inside contents, serial number, unique marks)..." required></textarea>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeClaimModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-claim">Submit Claim</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Smart Campus Lost & Found Management System &bull; University Belongings Portal</p>
+    </footer>
+
+    <script src="js/items.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initBrowsePage();
+        });
+    </script>
+</body>
+</html>
+

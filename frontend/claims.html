@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found - Track Claims</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <span>🎓 Campus Lost & Found</span>
+                <span class="badge-logo">PORTAL</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="browse.html">Browse Items</a></li>
+                <li><a href="claims.html" class="active">My Claims</a></li>
+                <li><a href="admin.html" class="admin-btn">Admin Portal</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Track Ownership Claims</h1>
+                <p>View verified status of claims submitted by campus students.</p>
+            </div>
+            <a href="browse.html" class="btn btn-primary">+ Claim an Item</a>
+        </div>
+
+        <div id="claims-alert" class="alert"></div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+            <div class="form-group">
+                <label for="claim-status-filter">Filter by Status</label>
+                <select id="claim-status-filter" class="form-control">
+                    <option value="ALL">All Statuses</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="APPROVED">APPROVED</option>
+                    <option value="REJECTED">REJECTED</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="grid-column: span 2;">
+                <label for="claim-student-filter">Filter by Student</label>
+                <select id="claim-student-filter" class="form-control">
+                    <option value="">All Students</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <button id="btn-filter-claims" class="btn btn-secondary" style="width: 100%;">Filter</button>
+            </div>
+        </div>
+
+        <!-- Claims Table -->
+        <div class="content-card">
+            <div class="content-card-header">
+                <h2>Submitted Claims (<span id="claim-count">0</span> total)</h2>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claim Date</th>
+                            <th>Claimed Item</th>
+                            <th>Claimant</th>
+                            <th>Proof Details</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Reviewed By</th>
+                        </tr>
+                    </thead>
+                    <tbody id="claims-table-body">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 2rem;">Loading claims...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Smart Campus Lost & Found Management System &bull; University Belongings Portal</p>
+    </footer>
+
+    <script src="js/claims.js"></script>
+</body>
+</html>
+

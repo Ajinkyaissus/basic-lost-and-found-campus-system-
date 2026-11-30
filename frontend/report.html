@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found - Report Item</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <span>🎓 Campus Lost & Found</span>
+                <span class="badge-logo">PORTAL</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="report.html" class="active">Report Item</a></li>
+                <li><a href="browse.html">Browse Items</a></li>
+                <li><a href="claims.html">My Claims</a></li>
+                <li><a href="admin.html" class="admin-btn">Admin Portal</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Report an Item</h1>
+                <p>Register a lost personal item or record an item you discovered on campus.</p>
+            </div>
+            <a href="browse.html" class="btn btn-secondary">&larr; Back to Browse</a>
+        </div>
+
+        <div id="alert-box" class="alert"></div>
+
+        <div class="content-card" style="max-width: 800px; margin: 0 auto;">
+            <form id="report-item-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+                    <!-- Item Type -->
+                    <div class="form-group">
+                        <label for="item-type">Report Type *</label>
+                        <select id="item-type" class="form-control" required>
+                            <option value="LOST">I LOST an Item (Lost Report)</option>
+                            <option value="FOUND">I FOUND an Item (Found Report)</option>
+                        </select>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="item-category">Category *</label>
+                        <select id="item-category" class="form-control" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Electronics">Electronics (Headphones, Chargers, Phones, Laptops)</option>
+                            <option value="Cards & IDs">Cards & IDs (Student Card, ATM, Driver License)</option>
+                            <option value="Bags & Wallets">Bags & Wallets</option>
+                            <option value="Books & Stationery">Books & Stationery (Textbooks, Calculators)</option>
+                            <option value="Personal Accessories">Personal Accessories (Watches, Bottles, Specs)</option>
+                            <option value="Keys">Keys & Keychains</option>
+                            <option value="Clothing">Clothing & Sports Gear</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label for="item-title">Item Title / Name *</label>
+                    <input type="text" id="item-title" class="form-control" placeholder="e.g. Casio FX-991CW Calculator or Blue Fastrack Bottle" required>
+                    <small style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.2rem;">Be concise and descriptive with brand and color.</small>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label for="item-description">Detailed Description</label>
+                    <textarea id="item-description" class="form-control" rows="3" placeholder="Provide distinct identification marks, color, model, specific stickers, or contents..."></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+                    <!-- Location -->
+                    <div class="form-group">
+                        <label for="item-location">Campus Location *</label>
+                        <select id="item-location" class="form-control" required>
+                            <option value="">Loading locations...</option>
+                        </select>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="form-group">
+                        <label for="item-date">Date Incident Occurred *</label>
+                        <input type="date" id="item-date" class="form-control" required>
+                    </div>
+                </div>
+
+                <!-- Reporting Student -->
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label for="student-id">Reporting Student *</label>
+                    <select id="student-id" class="form-control" required>
+                        <option value="">Loading students...</option>
+                    </select>
+                </div>
+
+                <!-- Smart Match Box (Feature 11) -->
+                <div id="smart-match-container" class="smart-match-box" style="display: none;">
+                    <h3>⚡ Smart Campus Match Found</h3>
+                    <p style="font-size: 0.88rem; color: #1e3a8a;">We found matching items reported on campus that may belong to you:</p>
+                    <div id="smart-match-results" class="smart-match-list"></div>
+                </div>
+
+                <div style="margin-top: 1.75rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;" id="submit-btn">Submit Report</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Smart Campus Lost & Found Management System &bull; University Belongings Portal</p>
+    </footer>
+
+    <script src="js/items.js"></script>
+    <script>
+        // Set today's date by default
+        document.getElementById('item-date').value = new Date().toISOString().slice(0, 10);
+    </script>
+</body>
+</html>
+
